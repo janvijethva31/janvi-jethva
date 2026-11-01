@@ -148,7 +148,7 @@ function Index() {
         </div>
       </Section>
 
-      <Section id="projects" eyebrow="04 · Projects" title="Featured Project">
+      <Section id="projects" eyebrow="04 · Projects" title="Case Study: SmartDesk">
         <article className="grid overflow-hidden rounded-lg border border-border bg-card md:grid-cols-2">
           <div className="flex min-h-64 flex-col items-center justify-center gap-3 bg-hero bg-muted text-muted-foreground">
             <Monitor size={64} strokeWidth={1} className="text-primary" />
@@ -158,12 +158,16 @@ function Index() {
             <p className="text-xs tracking-[0.3em] text-accent uppercase">C# · Desktop Application</p>
             <h3 className="mt-2 font-display text-3xl">SmartDesk – Office Management System</h3>
             <p className="mt-3 text-muted-foreground">A C# desktop-based Office Management System designed to manage office activities and employee information efficiently.</p>
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+            <h4 className="mt-6 text-xs font-semibold tracking-[0.3em] text-accent uppercase">The Problem</h4>
+            <p className="mt-2 text-sm text-muted-foreground">Offices often track employees, attendance, leave and tasks across scattered spreadsheets and emails, making records hard to keep accurate and teams hard to coordinate. SmartDesk brings these activities into one desktop application.</p>
+            <h4 className="mt-6 text-xs font-semibold tracking-[0.3em] text-accent uppercase">Key Features</h4>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-sm"><CheckCircle2 size={16} className="text-primary" />{f}</li>
               ))}
             </ul>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <h4 className="mt-6 text-xs font-semibold tracking-[0.3em] text-accent uppercase">Technologies Used</h4>
+            <div className="mt-3 flex flex-wrap gap-2">
               {["C#", ".NET", "SMTP"].map((t) => <span key={t} className="rounded bg-secondary px-2 py-1 text-xs">{t}</span>)}
             </div>
           </div>

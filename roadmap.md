@@ -1,0 +1,4 @@
+- [x] Build Janvi Jethva portfolio (dark navy theme)
+- [x] Add SmartDesk case study (problem, key features, technologies)
+- [ ] Certifications — waiting on certificate documents from Janvi
+- [ ] Resume download — waiting on resume file
