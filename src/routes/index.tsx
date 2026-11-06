@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
-  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, User, CheckCircle2,
+  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
