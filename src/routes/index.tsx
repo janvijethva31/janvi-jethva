@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
+import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
   Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, User, CheckCircle2,
@@ -100,9 +101,8 @@ function Index() {
           </div>
           <div className="animate-rise mx-auto w-full max-w-sm [animation-delay:200ms]">
             <div className="rounded-sm bg-frame p-1.5 shadow-2xl shadow-primary/10">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center gap-3 bg-card text-muted-foreground">
-                <User size={72} strokeWidth={1} className="text-primary" />
-                <span className="text-xs tracking-[0.3em] uppercase">Profile photo</span>
+              <div className="aspect-[4/5] overflow-hidden bg-card">
+                <img src={profilePhoto.url} alt="Janvi Jethva" className="h-full w-full object-cover object-top" />
               </div>
             </div>
           </div>
