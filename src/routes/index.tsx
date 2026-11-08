@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import profilePhoto from "@/assets/janvi-profile.png.asset.json";
+import smartDeskImage from "@/assets/smartdesk2.ico.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
   Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2,
@@ -150,9 +151,8 @@ function Index() {
 
       <Section id="projects" eyebrow="04 · Projects" title="Case Study: SmartDesk">
         <article className="grid overflow-hidden rounded-lg border border-border bg-card md:grid-cols-2">
-          <div className="flex min-h-64 flex-col items-center justify-center gap-3 bg-hero bg-muted text-muted-foreground">
-            <Monitor size={64} strokeWidth={1} className="text-primary" />
-            <span className="text-xs tracking-[0.3em] uppercase">Screenshot coming soon</span>
+          <div className="flex min-h-64 items-center justify-center bg-hero bg-muted p-8">
+            <img src={smartDeskImage.url} alt="SmartDesk application icon" className="max-h-48 max-w-48 object-contain" />
           </div>
           <div className="p-8">
             <p className="text-xs tracking-[0.3em] text-accent uppercase">C# · Desktop Application</p>
