@@ -59,7 +59,9 @@ function Index() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const body = `From: ${f.get("name")} <${f.get("email")}>\n\n${f.get("message")}`;
-    const composeUrl = new URL("https://mail.google.com/mail/u/0/#inbox?compose=new");
+    const composeUrl = new URL("https://mail.google.com/mail/u/0/");
+    composeUrl.searchParams.set("view", "cm");
+    composeUrl.searchParams.set("fs", "1");
     composeUrl.searchParams.set("to", EMAIL);
     composeUrl.searchParams.set("su", String(f.get("subject")));
     composeUrl.searchParams.set("body", body);
