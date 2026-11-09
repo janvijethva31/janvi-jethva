@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 const EMAIL = "janvijethva31@gmail.com";
+const GMAIL_INBOX = "https://mail.google.com/mail/u/0/#inbox";
 const LINKEDIN = "https://www.linkedin.com/in/janvi-jethva-534011373/";
 const GITHUB = "https://github.com/janvijethva31";
 const NAV = ["about", "education", "skills", "projects", "certifications", "experience", "contact"];
@@ -58,8 +59,14 @@ function Index() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const body = `From: ${f.get("name")} <${f.get("email")}>\n\n${f.get("message")}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(String(f.get("subject")))}&body=${encodeURIComponent(body)}`;
-    toast.success("Opening your email app to send the message.");
+    const composeUrl = new URL("https://mail.google.com/mail/u/0/");
+    composeUrl.searchParams.set("view", "cm");
+    composeUrl.searchParams.set("fs", "1");
+    composeUrl.searchParams.set("to", EMAIL);
+    composeUrl.searchParams.set("su", String(f.get("subject")));
+    composeUrl.searchParams.set("body", body);
+    window.location.href = composeUrl.toString();
+    toast.success("Opening Gmail to compose your message.");
   };
 
   return (
@@ -195,7 +202,7 @@ function Index() {
         <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4">
             {[
-              { icon: Mail, label: EMAIL, href: `mailto:${EMAIL}` },
+              { icon: Mail, label: EMAIL, href: GMAIL_INBOX },
               { icon: Linkedin, label: "LinkedIn", href: LINKEDIN },
               { icon: Github, label: "GitHub", href: GITHUB },
             ].map(({ icon: Icon, label, href }) => (
@@ -221,7 +228,7 @@ function Index() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-muted-foreground md:flex-row">
           <p>Designed and Developed by <span className="text-foreground">Janvi Jethva</span></p>
           <div className="flex gap-4">
-            <a href={`mailto:${EMAIL}`} aria-label="Email" className="hover:text-primary"><Mail size={18} /></a>
+            <a href={GMAIL_INBOX} aria-label="Email" className="hover:text-primary"><Mail size={18} /></a>
             <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-primary"><Linkedin size={18} /></a>
             <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-primary"><Github size={18} /></a>
           </div>
