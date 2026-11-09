@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep site-wide pointer effects in the root layout and gate them by fine-pointer and reduced-motion preferences, so touch and accessibility settings remain usable.
