@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -117,6 +117,54 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function CustomCursor() {
+  const dotRef = useRef<HTMLSpanElement>(null);
+  const ringRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return;
+
+    document.body.classList.add("custom-cursor-active");
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const position = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      dot.style.transform = `${position} translate(-50%, -50%)`;
+      ring.style.transform = `${position} translate(-50%, -50%)`;
+    };
+    const updateHover = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const target = event.target;
+      ring.classList.toggle(
+        "cursor-hover",
+        target instanceof Element &&
+          target.closest("a, button, input, textarea, select, [role='button']") !== null,
+      );
+    };
+
+    window.addEventListener("pointermove", move);
+    document.addEventListener("pointerover", updateHover);
+    document.addEventListener("pointerout", updateHover);
+
+    return () => {
+      document.body.classList.remove("custom-cursor-active");
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerover", updateHover);
+      document.removeEventListener("pointerout", updateHover);
+    };
+  }, []);
+
+  return (
+    <>
+      <span ref={dotRef} className="custom-cursor-dot" aria-hidden="true" />
+      <span ref={ringRef} className="custom-cursor-ring" aria-hidden="true" />
+    </>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -124,6 +172,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <CustomCursor />
       <Toaster />
     </QueryClientProvider>
   );
