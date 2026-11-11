@@ -5,7 +5,7 @@ import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import smartDeskImage from "@/assets/smartdesk2.png.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
-  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2,
+  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2, Instagram,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -231,6 +231,8 @@ function Index() {
             <a href={GMAIL_INBOX} aria-label="Email" className="hover:text-primary"><Mail size={18} /></a>
             <a href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-primary"><Linkedin size={18} /></a>
             <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-primary"><Github size={18} /></a>
+            <a href="https://x.com/janvi_jethva31" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-primary"><X size={18} /></a>
+            <a href="https://www.instagram.com/janvi_jethva31/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-primary"><Instagram size={18} /></a>
           </div>
           <p>© {new Date().getFullYear()} Janvi Jethva. All rights reserved.</p>
         </div>
