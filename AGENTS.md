@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep site-wide pointer effects in the root layout and gate them by fine-pointer and reduced-motion preferences, so touch and accessibility settings remain usable.
+- Send contact-form messages directly through the EmailJS browser SDK; use only the supplied public identifiers and map common template field names for compatibility.

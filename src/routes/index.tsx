@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
+import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import smartDeskImage from "@/assets/smartdesk2.png.asset.json";
@@ -26,6 +27,9 @@ const EMAIL = "janvijethva31@gmail.com";
 const GMAIL_INBOX = "https://mail.google.com/mail/u/0/#inbox";
 const LINKEDIN = "https://www.linkedin.com/in/janvi-jethva-534011373/";
 const GITHUB = "https://github.com/janvijethva31";
+const EMAILJS_SERVICE_ID = "service_9on3908";
+const EMAILJS_TEMPLATE_ID = "template_eoguqxf";
+const EMAILJS_PUBLIC_KEY = "1oHse7X8ke9NjNQJ0";
 const NAV = ["about", "education", "skills", "projects", "certifications", "experience", "contact"];
 
 const SKILLS = [
@@ -54,19 +58,34 @@ const btn = "inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-se
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const body = `From: ${f.get("name")} <${f.get("email")}>\n\n${f.get("message")}`;
-    const composeUrl = new URL("https://mail.google.com/mail/u/0/");
-    composeUrl.searchParams.set("view", "cm");
-    composeUrl.searchParams.set("fs", "1");
-    composeUrl.searchParams.set("to", EMAIL);
-    composeUrl.searchParams.set("su", String(f.get("subject")));
-    composeUrl.searchParams.set("body", body);
-    window.location.href = composeUrl.toString();
-    toast.success("Opening Gmail to compose your message.");
+    if (sending) return;
+
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const name = String(f.get("name") ?? "").trim();
+    const email = String(f.get("email") ?? "").trim();
+    const subject = String(f.get("subject") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+
+    setSending(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        { name, email, from_name: name, from_email: email, reply_to: email, subject, message },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      form.reset();
+      toast.success("Your message has been sent. Thank you for reaching out!");
+    } catch {
+      toast.error("Your message could not be sent. Please try again or email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -214,12 +233,12 @@ function Index() {
           </div>
           <form onSubmit={onSubmit} className="space-y-4 rounded-lg border border-border bg-card p-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <input required name="name" placeholder="Your name" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
-              <input required type="email" name="email" placeholder="Your email" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+              <input required maxLength={100} name="name" placeholder="Your name" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+              <input required maxLength={255} type="email" name="email" placeholder="Your email" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
             </div>
-            <input required name="subject" placeholder="Subject" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
-            <textarea required name="message" rows={5} placeholder="Message" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
-            <button type="submit" className={`${btn} bg-primary text-primary-foreground`}><Send size={16} /> Send Message</button>
+            <input required maxLength={150} name="subject" placeholder="Subject" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+            <textarea required maxLength={2000} name="message" rows={5} placeholder="Message" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+            <button type="submit" disabled={sending} className={`${btn} bg-primary text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60`}><Send size={16} /> {sending ? "Sending…" : "Send Message"}</button>
           </form>
         </div>
       </Section>
