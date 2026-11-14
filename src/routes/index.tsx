@@ -4,6 +4,7 @@ import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import smartDeskImage from "@/assets/smartdesk2.png.asset.json";
+import resumePdf from "@/assets/Janvi_resume.pdf.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
   Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2, Instagram,
@@ -122,7 +123,7 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className={`${btn} bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/20`}>View My Projects <ArrowRight size={16} /></a>
-              <button onClick={() => toast("Resume will be available soon — please reach out by email meanwhile.")} className={`${btn} border border-accent/60 text-accent hover:bg-accent/10`}><Download size={16} /> Download Resume</button>
+              <a href={resumePdf.url} download="Janvi_resume.pdf" className={`${btn} border border-accent/60 text-accent hover:bg-accent/10`}><Download size={16} /> Download Resume</a>
               <a href="#contact" className={`${btn} border border-border hover:border-primary hover:text-primary`}><Mail size={16} /> Contact Me</a>
             </div>
           </div>
