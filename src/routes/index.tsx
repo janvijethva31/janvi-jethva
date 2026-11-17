@@ -94,7 +94,7 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <a href="#home" className="font-display text-xl">Janvi<span className="text-primary">.</span></a>
+          <a href="#home" className="font-display text-xl">Janvi Jethva<span className="text-primary">.</span></a>
           <ul className="hidden gap-6 lg:flex">
             {NAV.map((n) => (
               <li key={n}><a href={`#${n}`} className="text-sm capitalize text-muted-foreground transition-colors hover:text-primary">{n}</a></li>
