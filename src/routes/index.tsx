@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import profilePhoto from "@/assets/janvi-profile.png.asset.json";
 import smartDeskImage from "@/assets/smartdesk2.png.asset.json";
 import resumePdf from "@/assets/Janvi_resume.pdf.asset.json";
+import copilotCertificate from "@/assets/janvi-microsoft-copilot-python-certificate.pdf.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
   Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2, Instagram,
@@ -202,9 +203,17 @@ function Index() {
       </Section>
 
       <Section id="certifications" eyebrow="05 · Certifications" title="Certifications">
-        <div className="flex items-center gap-4 rounded-lg border border-dashed border-border p-8 text-muted-foreground">
-          <Award className="shrink-0 text-accent" size={32} />
-          <p>Certificates will be listed here soon.</p>
+        <div className="flex flex-col gap-6 rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/60 sm:flex-row sm:items-center sm:p-8">
+          <Award className="shrink-0 text-accent" size={36} />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold tracking-[0.3em] text-accent uppercase">Microsoft Learn</p>
+            <h3 className="mt-2 font-display text-2xl">Using GitHub Copilot with Python</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Completed June 27, 2026 · Issued to Janvi Jethva</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={copilotCertificate.url} target="_blank" rel="noreferrer" className={`${btn} border border-border hover:border-primary hover:text-primary`}>View Certificate</a>
+            <a href={copilotCertificate.url} download="Janvi_Jethva_Microsoft_Copilot_Python_Certificate.pdf" className={`${btn} bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/20`}><Download size={16} /> Download PDF</a>
+          </div>
         </div>
       </Section>
 

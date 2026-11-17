@@ -3,5 +3,5 @@
 - [x] Add reference-style trailing cursor effect
 - [x] Open portfolio email links and contact-form drafts in Gmail
 - [x] Send contact-form submissions through EmailJS
-- [ ] Certifications — waiting on certificate documents from Janvi
-- [ ] Resume download — waiting on resume file
+- [x] Add Microsoft Learn certificate: Using GitHub Copilot with Python
+- [x] Add resume PDF download
