@@ -8,7 +8,7 @@ import resumePdf from "@/assets/Janvi_resume.pdf.asset.json";
 import copilotCertificate from "@/assets/janvi-microsoft-copilot-python-certificate.pdf.asset.json";
 import {
   Mail, Linkedin, Github, ArrowRight, Download, Send, GraduationCap, Code2, Server,
-  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2, Instagram,
+  Database, Smartphone, Layout, Award, Briefcase, Monitor, Menu, X, CheckCircle2, Instagram, Youtube,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -262,6 +262,7 @@ function Index() {
             <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-primary"><Github size={18} /></a>
             <a href="https://x.com/janvi_jethva31" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-primary"><X size={18} /></a>
             <a href="https://www.instagram.com/janvi_jethva31/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-primary"><Instagram size={18} /></a>
+            <a href="https://www.youtube.com/feed/you" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-primary"><Youtube size={18} /></a>
           </div>
           <p>© {new Date().getFullYear()} Janvi Jethva. All rights reserved.</p>
         </div>
