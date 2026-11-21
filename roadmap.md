@@ -5,5 +5,3 @@
 - [x] Send contact-form submissions through EmailJS
 - [x] Add Microsoft Learn certificate: Using GitHub Copilot with Python
 - [x] Add resume PDF download
-- [ ] Replace the downloadable resume with the newly uploaded CV
-- [ ] Match the portfolio palette to the uploaded resume's white and beige design
