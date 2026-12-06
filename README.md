@@ -1,24 +1,30 @@
-# Janvi
+Janvi Jethva – Portfolio Website
+Welcome to my personal developer portfolio!
 
-Create the modern professional portfolio website for Janvi Jethva following Create a Modern Professional Portfolio Website (pasted).md with the dark blue color palette and aesthetic from image.png.
+About Me
+I am Janvi Jethva, a BCA student at Saurashtra University, graduating in 2027. I am an aspiring Full Stack Developer passionate about web development and software development.
 
-This project was built with [Lovable](https://lovable.dev).
+Skills
+HTML
+CSS
+JavaScript
+PHP
+Laravel
+Python
+C#
+MySQL
+Featured Project
+SmartDesk – Office Management System
 
-## Build with Lovable
+A C# desktop application designed to manage employees, departments, attendance, leave requests, task assignments and email notifications.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9d9a9fc6-e634-4b42-99d6-cd82b48521a4).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Education
+Bachelor of Computer Applications (BCA)
+Saurashtra University
+Graduation Year: 2027
+Connect With Me
+Email: janvijethva31@gmail.com
+LinkedIn: https://www.linkedin.com/in/janvi-jethva-534011373/
+GitHub: https://github.com/janvijethva31
+Live Portfolio
+Visit My Portfolio
