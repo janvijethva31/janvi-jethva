@@ -61,18 +61,21 @@ const btn = "inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-se
 function Index() {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
+  const [formStatus, setFormStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
 
     const form = e.currentTarget;
+    if (!form.reportValidity()) return;
     const f = new FormData(form);
     const name = String(f.get("name") ?? "").trim();
     const email = String(f.get("email") ?? "").trim();
     const subject = String(f.get("subject") ?? "").trim();
     const message = String(f.get("message") ?? "").trim();
 
+    setFormStatus(null);
     setSending(true);
     try {
       await emailjs.send(
@@ -82,9 +85,13 @@ function Index() {
         { publicKey: EMAILJS_PUBLIC_KEY },
       );
       form.reset();
-      toast.success("Your message has been sent. Thank you for reaching out!");
+      const successMessage = "Your message has been sent successfully. Thank you for reaching out!";
+      setFormStatus({ type: "success", message: successMessage });
+      toast.success(successMessage);
     } catch {
-      toast.error("Your message could not be sent. Please try again or email me directly.");
+      const errorMessage = "We couldn't send your message. Please try again or email Janvi directly.";
+      setFormStatus({ type: "error", message: errorMessage });
+      toast.error(errorMessage);
     } finally {
       setSending(false);
     }
@@ -100,10 +107,10 @@ function Index() {
               <li key={n}><a href={`#${n}`} className="text-sm capitalize text-muted-foreground transition-colors hover:text-primary">{n}</a></li>
             ))}
           </ul>
-          <button className="lg:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button type="button" className="lg:hidden" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </nav>
         {open && (
-          <ul className="space-y-1 border-t border-border/60 px-6 py-4 lg:hidden">
+          <ul id="mobile-navigation" className="space-y-1 border-t border-border/60 px-6 py-4 lg:hidden">
             {NAV.map((n) => (
               <li key={n}><a onClick={() => setOpen(false)} href={`#${n}`} className="block py-2 capitalize text-muted-foreground hover:text-primary">{n}</a></li>
             ))}
@@ -118,7 +125,7 @@ function Index() {
             <h1 className="mt-5 font-display text-5xl leading-tight md:text-7xl">
               Hi, I'm <br /><span className="text-primary">Janvi Jethva</span>
             </h1>
-            <p className="mt-5 text-lg font-medium">BCA Student | Aspiring Web Developer | Software Developer</p>
+            <p className="mt-5 text-lg font-medium">BCA Student | Aspiring Full Stack Developer</p>
             <p className="mt-4 max-w-xl text-muted-foreground">
               I'm passionate about technology, web development and software development. I enjoy learning new programming languages, solving problems and building creative applications.
             </p>
@@ -228,7 +235,7 @@ function Index() {
       </Section>
 
       <Section id="contact" eyebrow="07 · Contact" title="Let's Work Together">
-        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div className="grid min-w-0 gap-10 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4">
             {[
               { icon: Mail, label: EMAIL, href: GMAIL_INBOX },
@@ -241,13 +248,35 @@ function Index() {
               </a>
             ))}
           </div>
-          <form onSubmit={onSubmit} className="space-y-4 rounded-lg border border-border bg-card p-6">
+          <form onSubmit={onSubmit} className="min-w-0 space-y-4 rounded-lg border border-border bg-card p-4 sm:p-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <input required maxLength={100} name="name" placeholder="Your name" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
-              <input required maxLength={255} type="email" name="email" placeholder="Your email" className="rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+              <div className="min-w-0 space-y-2">
+                <label htmlFor="contact-name" className="text-sm font-semibold">Name</label>
+                <input id="contact-name" required maxLength={100} autoComplete="name" name="name" placeholder="Your name" className="w-full min-w-0 rounded-md border border-input bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" />
+              </div>
+              <div className="min-w-0 space-y-2">
+                <label htmlFor="contact-email" className="text-sm font-semibold">Email address</label>
+                <input id="contact-email" required maxLength={255} autoComplete="email" type="email" name="email" placeholder="Your email" className="w-full min-w-0 rounded-md border border-input bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" />
+              </div>
             </div>
-            <input required maxLength={150} name="subject" placeholder="Subject" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
-            <textarea required maxLength={2000} name="message" rows={5} placeholder="Message" className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-ring" />
+            <div className="space-y-2">
+              <label htmlFor="contact-subject" className="text-sm font-semibold">Subject</label>
+              <input id="contact-subject" required maxLength={150} name="subject" placeholder="Subject" className="w-full min-w-0 rounded-md border border-input bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="contact-message" className="text-sm font-semibold">Message</label>
+              <textarea id="contact-message" required maxLength={2000} name="message" rows={5} placeholder="Message" className="w-full min-w-0 rounded-md border border-input bg-background px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" />
+            </div>
+            {formStatus && (
+              <p
+                role={formStatus.type === "error" ? "alert" : "status"}
+                aria-live={formStatus.type === "error" ? "assertive" : "polite"}
+                className={`flex min-w-0 items-start gap-2 rounded-md border px-4 py-3 text-sm break-words ${formStatus.type === "error" ? "border-destructive/40 bg-destructive/10 text-destructive" : "border-primary/40 bg-primary/10 text-primary"}`}
+              >
+                {formStatus.type === "success" ? <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> : <X size={18} className="mt-0.5 shrink-0" />}
+                <span>{formStatus.message}</span>
+              </p>
+            )}
             <button type="submit" disabled={sending} className={`${btn} bg-primary text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60`}><Send size={16} /> {sending ? "Sending…" : "Send Message"}</button>
           </form>
         </div>
