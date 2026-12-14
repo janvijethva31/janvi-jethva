@@ -159,7 +159,7 @@ function Index() {
             <p className="mt-1 text-muted-foreground">Saurashtra University</p>
           </div>
           <dl className="grid grid-cols-3 gap-6 text-sm">
-            {[["Semester", "6th"], ["Status", "Currently Studying"], ["Graduation", "2027"]].map(([k, v]) => (
+            {[["Semester", "6th"], ["Status", "Pursuing  "], ["Graduation", "2027"]].map(([k, v]) => (
               <div key={k}><dt className="text-xs tracking-widest text-accent uppercase">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>
             ))}
           </dl>
